@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Starforge Duel — an open-hand card duel</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <!-- ============ TITLE SCREEN ============ -->
+  <section id="title-screen" class="screen">
+    <div class="title-stars" aria-hidden="true"></div>
+    <p class="title-kicker">AN OPEN-HAND CARD DUEL</p>
+    <h1 class="title-logo">STARFORGE<br><span>DUEL</span></h1>
+    <p class="title-tag">Both hands lie face-up on the table. No bluffing, no luck of the
+      hidden draw — only tactics. Chain cards of one element to build
+      <strong>Resonance</strong>, break your rival's shield, and forge the last star.</p>
+    <div id="title-fan" class="title-fan" aria-hidden="true"></div>
+    <div class="difficulty-row" role="group" aria-label="Difficulty">
+      <button class="diff-btn" data-diff="novice">🌱 Novice<br><small>Rival 24 HP · learning</small></button>
+      <button class="diff-btn selected" data-diff="adept">⚔️ Adept<br><small>Rival 30 HP · sharp</small></button>
+      <button class="diff-btn" data-diff="master">👑 Master<br><small>Rival 36 HP · ruthless</small></button>
+    </div>
+    <button id="start-btn" class="big-btn">▶ &nbsp;Begin the Duel</button>
+    <p class="title-keys">Mouse: click a card to play it &nbsp;·&nbsp; Keys <kbd>1</kbd>–<kbd>7</kbd> play a card,
+      <kbd>Space</kbd> ends your turn, <kbd>H</kbd> help, <kbd>M</kbd> sound, <kbd>R</kbd> restart</p>
+  </section>
+
+  <!-- ============ TABLE SCREEN ============ -->
+  <section id="table-screen" class="screen hidden">
+    <header id="rival-bar" class="duelist-bar rival">
+      <div class="portrait rival-portrait" aria-hidden="true">🦉</div>
+      <div class="duelist-meta">
+        <div class="duelist-name">Warden of the Hollow Star <span id="rival-diff" class="diff-tag">Adept</span></div>
+        <div class="hp-track"><div id="rival-hp-fill" class="hp-fill"></div>
+          <span id="rival-hp-text" class="hp-text">30 / 30 HP</span></div>
+      </div>
+      <div class="stat-chips">
+        <span class="chip shield-chip" id="rival-shield">🛡️ Shield 0</span>
+        <span class="chip" id="rival-deck">🂠 Deck 25</span>
+        <span class="chip energy-chip" id="rival-energy">⚡ 3</span>
+      </div>
+    </header>
+    <div id="rival-hand" class="hand rival-hand" aria-label="Rival's hand (face-up)"></div>
+
+    <main id="arena">
+      <div id="turn-banner">Your turn</div>
+      <div id="last-played" aria-live="polite"></div>
+      <div id="resonance-box">
+        <div class="resonance-label">RESONANCE</div>
+        <div id="resonance-pips"><span></span><span></span><span></span><span></span></div>
+        <div id="resonance-text">Chain one element for +2 power</div>
+      </div>
+      <ol id="battle-log" aria-label="Battle log"></ol>
+      <div id="score-box">
+        <div class="score-label">SCORE</div>
+        <div id="score-value">0</div>
+        <div id="round-text">Round 1</div>
+      </div>
+    </main>
+
+    <div id="player-hand" class="hand player-hand" aria-label="Your hand"></div>
+    <footer id="player-bar" class="duelist-bar player">
+      <div class="portrait player-portrait" aria-hidden="true">🦊</div>
+      <div class="duelist-meta">
+        <div class="duelist-name">You, the Starforger</div>
+        <div class="hp-track"><div id="player-hp-fill" class="hp-fill"></div>
+          <span id="player-hp-text" class="hp-text">34 / 34 HP</span></div>
+      </div>
+      <div class="stat-chips">
+        <span class="chip shield-chip" id="player-shield">🛡️ Shield 0</span>
+        <span class="chip" id="player-deck">🂠 Deck 25</span>
+        <span class="chip energy-chip big-energy" id="player-energy">⚡⚡⚡⚡</span>
+      </div>
+      <button id="end-turn-btn" class="end-btn">End Turn ⏭<small>Space</small></button>
+    </footer>
+  </section>
+
+  <!-- ============ END SCREEN ============ -->
+  <section id="end-screen" class="screen hidden">
+    <div id="end-emblem" aria-hidden="true">🏆</div>
+    <h1 id="end-title">VICTORY</h1>
+    <p id="end-subtitle">The Hollow Star cracks, and dawn pours through.</p>
+    <div id="end-stats" class="end-stats"></div>
+    <div class="end-buttons">
+      <button id="again-btn" class="big-btn">↻ &nbsp;Duel Again</button>
+      <button id="menu-btn" class="ghost-btn">Title Screen</button>
+    </div>
+    <p class="title-keys">Press <kbd>Enter</kbd> to duel again</p>
+  </section>
+
+  <!-- ============ HELP OVERLAY ============ -->
+  <div id="help-overlay" class="hidden" role="dialog" aria-label="How to play">
+    <div class="help-card">
+      <h2>How to play Starforge Duel</h2>
+      <ul>
+        <li><strong>Open hands:</strong> you see every card your rival holds, and they see yours. Plan around their best play.</li>
+        <li><strong>Energy ⚡:</strong> you get 4 ⚡ each turn (the Warden gets 3). A card's cost is the gem in its top-left corner.</li>
+        <li><strong>Resonance:</strong> play cards of the same element (🔥 Ember, 🌊 Tide, 🌿 Thorn, ✨ Star) in a row — each chained card gains +2 power.</li>
+        <li><strong>Shield 🛡️</strong> absorbs damage before HP and stays until broken.</li>
+        <li><strong>Draw</strong> up to 5 cards at the start of your turn. Empty decks reshuffle their discard.</li>
+        <li>Reduce the Warden to <strong>0 HP</strong> before they do the same to you.</li>
+      </ul>
+      <p>Keys: <kbd>1</kbd>–<kbd>7</kbd> play · <kbd>Space</kbd> end turn · <kbd>H</kbd> help · <kbd>M</kbd> sound · <kbd>R</kbd> restart</p>
+      <button id="help-close" class="big-btn">Back to the duel</button>
+    </div>
+  </div>
+  <div id="floaters" aria-hidden="true"></div>
+</div>
+<script src="cards.js"></script>
+<script src="sound.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
